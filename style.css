@@ -1,0 +1,180 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Body background - dark cool tones */
+body {
+    background: linear-gradient(
+        135deg,
+        violet,
+        pink,
+        white,
+        #2575fc
+    );
+    background-size: 400% 400%;
+    animation: bgAnimation 12s ease infinite;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Background animation */
+@keyframes bgAnimation {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Game heading - neon bright tones */
+h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-align: center;
+    margin-top: 2rem;
+    background: linear-gradient(
+        90deg,
+        #e70f13,
+        #ff9a00,
+        #ff4e50
+    );
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+    animation: gradientShift 5s ease infinite, glow 2s infinite alternate;
+}
+
+/* Underline effect for heading */
+h1::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -10px;
+    width: 0;
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        #ff4e50,
+        #ff9a00,
+        #00f2fe,
+        #ff4e50
+    );
+    border-radius: 2px;
+    transform: translateX(-50%);
+    animation: underlineSlide 1s ease forwards;
+    animation-delay: 0.5s;
+}
+
+/* Heading animations */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes glow {
+    0% {
+        text-shadow: 0 0 5px rgba(255, 78, 80, 0.6),
+                     0 0 10px rgba(255, 154, 0, 0.6);
+    }
+    100% {
+        text-shadow: 0 0 20px rgba(0, 242, 254, 0.8),
+                     0 0 30px rgba(255, 78, 80, 0.8);
+    }
+}
+
+@keyframes underlineSlide {
+    from { width: 0; }
+    to { width: 60%; }
+}
+
+/* Choices container */
+.choices {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 8rem;
+    gap: 3rem;
+}
+
+/* Each choice */
+.choice {
+    height: 220px;
+    width: 220px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.choice:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(255, 154, 0, 0.8),
+                0 0 30px rgba(0, 242, 254, 0.8);
+    cursor: pointer;
+}
+
+.choice img {
+    height: 200px;
+    width: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.choice:hover img {
+    transform: rotate(5deg) scale(1.05);
+}
+
+/* Scoreboard */
+.score-board {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    margin-top: 3rem;
+    gap: 8rem;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    border-radius: 15px;
+    padding: 1rem 2rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    color: black;
+}
+
+#user-score, #comp-score {
+    font-size: 4rem;
+    font-weight: bold;
+}
+
+/* Message container */
+.msg-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#msg {
+    margin-top: 5rem;
+    color: white;
+    background: rgba(0, 0, 0, 0.6);
+    display: inline-block;
+    font-size: 1.8rem;
+    padding: 1rem 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+
